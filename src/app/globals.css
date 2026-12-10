@@ -52,13 +52,13 @@ header.top nav { display: flex; gap: 4px; margin-inline-start: auto; overflow-x:
 header.top nav a { flex: none; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 14px; border-radius: 999px; }
 header.top nav a:hover { background: var(--alt); }
 header.top nav a.cta { background: var(--brand); color: var(--on-brand); }
-/* phones: the menu moves to its own row under the logo, so every link is visible without sideways scrolling */
-@media (max-width: 600px) {
+/* phones and tablets: the menu moves to its own row under the logo, so every link is visible without sideways scrolling */
+@media (max-width: 900px) {
   header.top .in { flex-wrap: wrap; row-gap: 8px; padding-block: 10px; }
   header.top nav { width: 100%; margin-inline-start: 0; overflow-x: visible; flex-wrap: wrap; justify-content: space-between; gap: 4px; }
   header.top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; }
-  header.top nav a.hide-sm { display: none; }
 }
+@media (max-width: 600px) { header.top nav a.hide-sm { display: none; } }
 
 /* ask */
 .askb { background: linear-gradient(var(--brand-s), var(--bg) 70%); padding-top: clamp(20px, 3vw, 40px); }
@@ -342,7 +342,7 @@ footer.foot-band b { color: #fff; }
 .langsw { flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
 .langsw:hover { background: var(--alt); }
 .langsw[lang="dv"] { font-family: "IH Faruma", "IH Thaana", sans-serif; }
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   /* logo and language button share the top row; the menu gets the row below */
   header.top .langsw { order: 1; margin-inline-start: auto; }
   header.top nav { order: 2; }
@@ -372,13 +372,14 @@ fieldset.seg { margin: 0; min-width: 0; border-inline: 0; border-top: 0; }
 fieldset.seg legend { float: inline-start; width: 100%; padding: 0; }
 .lbl .opt, .seg label .opt { font-weight: 500; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; clear: both; }
-:is(.seg, .jc) .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 0; padding: 0 16px; border-radius: 999px;
+:is(.seg, .jc, .pane) .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 0; padding: 0 16px; border-radius: 999px;
   border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
-:is(.seg, .jc) .chip:hover { border-color: var(--ink); }
-:is(.seg, .jc) .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-:is(.seg, .jc) .chip:has(input:focus-visible) { outline: 3px solid var(--lagoon); outline-offset: 2px; }
-:is(.seg, .jc) .chip[aria-pressed="true"], :is(.seg, .jc) .chip:has(input:checked) { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-:is(.seg, .jc) .chip.u-now:has(input:checked) { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+:is(.seg, .jc, .pane) .chip:hover { border-color: var(--ink); }
+:is(.seg, .jc, .pane) .chip { position: relative; }
+:is(.seg, .jc, .pane) .chip input { position: absolute; inset-inline-start: 0; top: 0; opacity: 0; width: 1px !important; height: 1px; min-height: 0; padding: 0; border: 0; pointer-events: none; }
+:is(.seg, .jc, .pane) .chip:has(input:focus-visible) { outline: 3px solid var(--lagoon); outline-offset: 2px; }
+:is(.seg, .jc, .pane) .chip[aria-pressed="true"], :is(.seg, .jc, .pane) .chip:has(input:checked) { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+:is(.seg, .jc, .pane) .chip.u-now:has(input:checked) { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
 .seg #place { font-size: 17px; }
 /* urgency on request cards */
 .pill.urg-now { background: var(--brand); color: var(--on-brand); }
@@ -396,3 +397,32 @@ fieldset.field.helpways legend { padding: 0; margin-bottom: 6px; }
 /* keep typed text and the placeholder clear of the search icon in the boxed picker (both directions) */
 .ipick.boxed input { padding-inline-end: 40px; text-overflow: ellipsis; }
 .ipick:not(.boxed) input { text-overflow: ellipsis; }
+
+/* "I'm safe" page */
+.safe-h { text-align: center; margin-bottom: 22px; }
+.safe-h h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; letter-spacing: -1px; margin: 0; }
+.safe-h p { font-size: 18px; margin: 8px auto 0; max-width: 32em; }
+.safe-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; max-width: 1040px; margin: 0 auto; }
+.safe-side { display: grid; gap: 22px; }
+@media (max-width: 860px) { .safe-grid { grid-template-columns: minmax(0, 1fr); } }
+.h3 { font-size: 22px; margin: 0 0 8px; }
+.pane .field input { width: 100%; }
+.findrow { display: flex; gap: 8px; }
+.findrow input { flex: 1; min-width: 0; min-height: 50px; border: 1.5px solid var(--line); border-radius: 8px; padding: 0 14px; font-size: 17px; background: var(--bg); }
+.checkin { border-radius: 14px; padding: 12px 14px; margin: 8px 0; border: 1.5px solid var(--line); }
+.checkin.s-safe { background: light-dark(#e7f6ec, #12301d); border-color: var(--ok); }
+.checkin.s-help { background: var(--brand-s); border-color: var(--brand); }
+.checkin p { margin: 2px 0; }
+.ci-name { font-weight: 700; font-size: 18px; }
+.ci-msg { font-style: italic; }
+.notfound { background: var(--alt); border-radius: 12px; padding: 10px 14px; }
+.ok-note { color: var(--ok); font-weight: 700; }
+.mine { margin-bottom: 14px; }
+:is(.seg, .jc, .pane) .chip.st-safe:has(input:checked) { background: var(--ok); border-color: var(--ok); color: #fff; }
+:is(.seg, .jc, .pane) .chip.st-help:has(input:checked) { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.totals { list-style: none; margin: 0; padding: 0; }
+.totals li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.safe-link { text-align: center; margin: 14px 0 0; }
+.safe-link a, .ab-safe a { font-weight: 700; }
+.alertbar .ab-safe { margin: 6px 0; }
+.alertbar .ab-safe a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #1b1b1b; text-decoration: none; }

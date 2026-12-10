@@ -104,6 +104,10 @@ Heroes choose how they help when they join: **in person** (on their island) and/
 
 Roles are self-declared and shown that way; nobody checks them yet.
 
+### "I'm safe" check-ins
+
+At `/safe`, people confirm their phone by SMS code and mark themselves safe (or needing help) with their name, island and an optional message. Family find a check-in **by phone number only**, never by name, and each connection can search 20 times an hour (60 a day) so nobody can try number after number. The page shows only totals per island. Check-ins are deleted `SAFE_KEEP_DAYS` (default 30) after their last update; `0` keeps them. Linked from the weather alert banner, the home page, the header (wider screens) and the footer. Code in `src/lib/safe.ts` and `src/app/api/safe`.
+
 ### Weather alert banner
 
 During a storm, show the official Maldives Meteorological Service alert at the top of every page. Copy the level and wording from the Met Service; never write your own forecast.

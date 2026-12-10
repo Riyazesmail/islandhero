@@ -21,6 +21,7 @@ export default async function Home() {
           <h1>{h.h1}</h1>
           <p className="muted">{h.lead}</p>
           <AskForm areas={areas} red={activeAlert()?.level === "red"} />
+          <p className="safe-link"><a href="/safe">✅ {t.safe.homeLink} →</a></p>
           <p className="sos">
             {t.sos.first} <b>{t.sos.ambulance}</b> · <b>{t.sos.fire}</b> · <b>{t.sos.police}</b> · <b>{t.sos.coast}</b>
           </p>

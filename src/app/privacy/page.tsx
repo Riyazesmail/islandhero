@@ -30,6 +30,9 @@ export default async function PrivacyPage() {
         <h2>{t.otherH}</h2>
         <Items rows={t.other} />
 
+        <h2>{t.safeH}</h2>
+        <Items rows={t.safe} />
+
         <h2>{t.servicesH}</h2>
         <Items rows={t.services} />
 

@@ -19,6 +19,7 @@ export default async function AlertBanner() {
         <p className="ab-lvl"><b>{t.alert.levels[a.level]}</b> <span>· {t.alert.updated} <bdi>{MV_TIME.format(a.createdAt)}</bdi></span></p>
         <p className="ab-msg" dir="auto">{a.message}</p>
         {a.shelters && <p className="ab-shel"><b>{t.alert.shelters}</b> <bdi>{a.shelters}</bdi></p>}
+        <p className="ab-safe"><a href="/safe">✅ {t.alert.safeLink}</a></p>
         <p className="ab-src">
           {t.alert.official} <a href="https://www.meteorology.gov.mv" target="_blank" rel="noopener noreferrer">{t.alert.met}</a>
           {" · "}<a href="https://ndma.gov.mv" target="_blank" rel="noopener noreferrer">{t.alert.ndma}</a>

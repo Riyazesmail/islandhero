@@ -2,6 +2,7 @@ import { listAreas } from "@/lib/db";
 import { parseDetails } from "@/lib/details";
 import { parseHeroOptions } from "@/lib/heroes";
 import { issueOtp } from "@/lib/otp";
+import { parseSafe } from "@/lib/safe";
 import { clientOf, HttpError, jsonError, normalizePhone } from "@/lib/util";
 
 export const runtime = "nodejs";
@@ -11,6 +12,7 @@ export const runtime = "nodejs";
  * purpose "request": {text, area, phone} plus the optional category, urgency, needs, place (see lib/details.ts)
  * purpose "hero":    {nickname, area, phone} plus inPerson, byPhone, role, langs (see lib/heroes.ts)
  * purpose "login":   {phone} — sign in to see your requests
+ * purpose "safe":    {name, area, status, message, phone} — an "I'm safe" check-in (see lib/safe.ts)
  */
 export async function POST(req: Request) {
   try {
@@ -21,6 +23,7 @@ export async function POST(req: Request) {
     const area = String(body.area || "");
     if (!phone) throw new HttpError(400, "Enter a 7-digit Maldivian phone number.");
     if (purpose === "login") return Response.json(await issueOtp(phone, "login", {}, client));
+    if (purpose === "safe") return Response.json(await issueOtp(phone, "safe", parseSafe(body), client));
     if (!listAreas().includes(area)) throw new HttpError(400, "Please choose your location.");
 
     if (purpose === "request") {

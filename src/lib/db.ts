@@ -140,6 +140,19 @@ CREATE TABLE IF NOT EXISTS alerts (
   created_at INTEGER NOT NULL,
   cleared_at INTEGER
 );
+-- "I'm safe" check-ins: one per phone (the latest); found only by phone number, deleted after SAFE_KEEP_DAYS
+CREATE TABLE IF NOT EXISTS safe_checkins (
+  phone TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  area TEXT NOT NULL,
+  status TEXT NOT NULL,
+  message TEXT NOT NULL DEFAULT '',
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS safe_area ON safe_checkins(area, status);
+-- check-in lookups per client address, to stop people trying number after number
+CREATE TABLE IF NOT EXISTS safe_lookups (ip TEXT NOT NULL, at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS safe_lookups_ip ON safe_lookups(ip, at);
 CREATE TABLE IF NOT EXISTS sms_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   phone TEXT NOT NULL,

@@ -44,6 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <a className="cta" href="/#ask">{t.nav.ask}</a>
                 <a href="/me">{t.nav.mine}</a>
                 <a className="hide-sm" href="/#requests">{t.nav.live}</a>
+                <a className="hide-sm" href="/safe">{t.nav.safe}</a>
                 <a href="/hero">{t.nav.hero}</a>
               </nav>
               <LangSwitch />
@@ -54,6 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <div className="wrap">
               <b>IslandHero</b> · {t.footer.line}
               <nav className="foot-links" aria-label={t.footer.navLabel}>
+                <a href="/safe">{t.footer.safe}</a>
                 <a href="/about">{t.footer.about}</a>
                 <a href="/privacy">{t.footer.privacy}</a>
                 <a href="https://github.com/Adamwaheed/islandhero">{t.footer.source}</a>

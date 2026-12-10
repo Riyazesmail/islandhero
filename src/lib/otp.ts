@@ -67,7 +67,7 @@ function checkGuessing(client: Client) {
 }
 const noteWrong = (client: Client) => db().prepare("INSERT INTO otp_fails (ip, at) VALUES (?, ?)").run(client.ip, now());
 
-export type OtpPurpose = "request" | "hero" | "login";
+export type OtpPurpose = "request" | "hero" | "login" | "safe";
 const provider = () => (process.env.OTP_PROVIDER === "msgowl" ? "msgowl" : "local");
 
 const hash = (id: string, code: string) =>

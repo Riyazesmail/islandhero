@@ -1,5 +1,6 @@
 import { isRed, releaseHeld, remindHeroes } from "./bot";
 import { db, now, type RequestRow } from "./db";
+import { cleanUpSafe } from "./safe";
 import { sendSmsSafe } from "./sms";
 import { sendMessage } from "./telegram";
 import { escapeHtml as e, prettyPhone } from "./util";
@@ -45,7 +46,7 @@ export async function toCoordinator(r: RequestRow, why: string): Promise<boolean
 /** One pass over open requests. Exported so tests can run it with a chosen clock. */
 export async function escalateOnce(t = now()) {
   const s = settings();
-  const done = { reminded: 0, nudged: 0, escalated: 0, released: await releaseHeld() };
+  const done = { reminded: 0, nudged: 0, escalated: 0, released: await releaseHeld(), safeDeleted: cleanUpSafe(t) };
   const open = db().prepare("SELECT * FROM requests WHERE status = 'open' AND code IS NOT NULL AND created_at > ?").all(t - MAX_AGE) as RequestRow[];
   for (const r of open) {
     const age = t - r.created_at;
